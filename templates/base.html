@@ -1,0 +1,23 @@
+{% load django_htmx static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    {% htmx_script %}
+  </head>
+  <body
+    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+    class="md:flex items-center justify-center h-full md:min-h-screen"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
+    >
+    {% block content %} {% include 'partials/_base.html' %} {% endblock %}
+  </body>
+</html>

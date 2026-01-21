@@ -1,0 +1,13 @@
+<div class="md:hero h-full md:h-auto">
+  <div class="md:hero-content flex-col lg:flex-row h-24 md:h-auto">
+    <div class="text-center">
+      <h1 class="text-5xl font-bold text-white">{{ title }}</h1>
+      <p class="py-6 text-white">
+        Manage your tasks efficiently with this simple todo application built using Django and HTMX.
+      </p>
+    </div>
+    {% block content %}
+        {% include 'partials/_todo.html' %}
+    {% endblock %}
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<li class="list-row flex items-center gap-2 h-max">
+    <div>
+        <input type="checkbox" name="todo-{{ todo.id }}" id="todo-{{ todo.id }}" class="checkbox checkbox-primary mr-2 shadow-md" checked
+        hx-put="{% url 'mark_incomplete' todo.id %}"
+        hx-target="#todo-card"
+        />
+    </div>
+    <!-- text should be centered vertically -->
+    <div class="grow text-gray-500 font-bold">
+        {{ todo.title }}
+    </div>
+    <div>
+        <button class="btn btn-square btn-soft btn-sm btn-error"
+        hx-delete="{% url 'delete_todo' todo.id %}"
+        hx-target="#todo-card"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+    </div>
+</li>
